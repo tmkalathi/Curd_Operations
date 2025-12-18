@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="next.css">
+
+<script src="https://kit.fontawesome.com/073f66530f.js" crossorigin="anonymous"></script>
+
+<body>
+    
+    <center>
+        <div id="Box">
+        <form action="">
+            
+          <div class="form-row">
+                 
+    <label>Full name</label>
+    <input type="text" id="name" placeholder="Enter a Fullname"><br><br>
+              
+          </div> 
+          
+          <div class="form-row">   
+         
+    <label for="">Email Address</label>
+    <input type="text" id="email" placeholder="Enter a Email"><br><br>
+        
+          </div>
+
+          
+          <div class="form-row">
+
+    <label for="">Salary</label>
+    <input type="text" id="Salary" placeholder="Enter a Salary"><br><br>
+            
+          </div>
+          
+          <div class="form-row">
+
+    <label for="">city</label>
+    <input type="text" id="city" placeholder="Enter a city"><br><br>
+        
+          </div>
+          
+          <div class="form-row">
+
+    <label for="">contact</label>
+    <input type="text" id="contact" placeholder="Enter a Contact"><br><br>
+          </div>
+                
+    <input type="submit" onclick="Submit()" style="background-color: blueviolet;color: white;"><br><br>
+    
+
+           
+    </form>
+    </div>
+    <br><br>
+    <table id="employee">
+        <thead>
+            <tr>
+                <th>Full name</th>
+                <th>Email Adress</th>
+                <th>Salary</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+
+    </table>
+    </center>
+</body>
+<script>
+    let row=null
+    function  Submit(){
+        event.preventDefault()
+        let data=readData()
+        if(row==null){
+        getData(data)
+        }else{
+            updateData(data)
+        }
+        
+             resetData()
+        
+        
+    }
+    function readData(){
+
+        let formData={}
+        formData["name"]=document.getElementById("name").value
+        formData["email"]=document.getElementById("email").value
+        formData["Salary"]=document.getElementById("Salary").value
+        formData["city"]=document.getElementById("city").value
+        formData["contact"]=document.getElementById("contact").value
+        return formData
+
+    }
+    function getData(data){
+        let table=document.getElementsByTagName("tbody")[0]
+        let row=table.insertRow(table.length)
+
+        cell1=row.insertCell(0)
+        cell1.innerHTML=data.name
+
+        cell2=row.insertCell(1)
+        cell2.innerHTML=data.email
+
+        cell3=row.insertCell(2)
+        cell3.innerHTML=data.Salary
+
+        cell4=row.insertCell(3)
+        cell4.innerHTML=data.city
+
+        cell5=row.insertCell(4)
+        cell5.innerHTML=data.contact
+
+        cell6=row.insertCell(5)
+        cell6.innerHTML=`<button onclick="Edit(this)"><i class="fa-solid fa-pen-to-square"></i></button> <button onclick="Delete(this)"><i class="fas fa-trash-alt"></i></button>`
+
+    }
+    function resetData(){
+         document.getElementById("name").value=""
+        document.getElementById("email").value=""
+        document.getElementById("Salary").value=""
+        document.getElementById("city").value=""
+        document.getElementById("contact").value=""
+    }
+    function Edit(td){
+        row=td.parentElement.parentElement
+        document.getElementById("name").value=row.cells[0].innerHTML
+        document.getElementById("email").value=row.cells[1].innerHTML
+        document.getElementById("Salary").value=row.cells[2].innerHTML
+        
+        document.getElementById("city").value=row.cells[3].innerHTML
+        
+        document.getElementById("contact").value=row.cells[4].innerHTML
+
+    }
+    function Delete(td){
+row=td.parentElement.parentElement
+document.getElementById("employee").deleteRow(row.rowIndex)
+    }
+function updateData(data){
+        row.cells[0].innerHTML = data.name;
+        row.cells[1].innerHTML = data.email;
+        row.cells[2].innerHTML = data.Salary;
+        row.cells[3].innerHTML = data.city;
+        row.cells[4].innerHTML = data.contact;
+    }
+    
+</script>
+</html>
